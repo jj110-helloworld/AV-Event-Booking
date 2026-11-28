@@ -1,425 +1,250 @@
-# AV-Event-Booking
-AV Eventix: An Entertainment Event Booking and Online Ticket Management Information System
+# Entertainment Event Booking and Online Ticket Management Information System
 
-# AV Eventix: An Entertainment Event Booking and Online Ticket Management Information System
+ITEC 116 Final Project: Systems Integration Backend Prototype
+Julesjen B. Samonte, BSIT 4E
 
-**AV Eventix** is an Entertainment Event Booking and Online Ticket Management Information System designed to provide a centralized platform for organizing entertainment events, managing ticket availability, processing customer bookings, and maintaining payment records. The system aims to simplify the process of discovering entertainment events and purchasing tickets while providing event administrators with an organized and efficient way to manage event-related operations.
+A NestJS + TypeORM + MySQL REST API with JWT authentication. It implements the database design from Laboratory Activity 04, the API design from Laboratory Activity 05, and the authentication and security design from Laboratory Activity 06.
 
-The system allows customers to browse available entertainment events, view event descriptions, schedules, venues, ticket prices, and availability, and reserve or purchase tickets through an online booking process. Once a booking has been processed, the system records the transaction, updates the remaining ticket availability, and provides the customer with a booking confirmation.
+## Tech Stack
 
-For administrators, AV Eventix provides management capabilities for maintaining customer accounts, creating and updating event listings, managing venues, configuring ticket types and prices, monitoring bookings, and reviewing payment and sales records. Through its centralized database and organized information flow, the system helps minimize the difficulties associated with manual event and ticket management.
-
-The project also incorporates an API-based architecture, authentication mechanisms, and role-based access control to support organized communication between the client application, application server, and database.
-
----
-
-## Project Objectives
-
-The primary objective of AV Eventix is to develop an information system that makes entertainment event booking and online ticket management more accessible, organized, and efficient.
-
-Specifically, the system aims to:
-
-- Provide a centralized platform where customers can discover and browse available entertainment events.
-- Allow customers to view complete event information, including descriptions, schedules, venues, ticket prices, and availability.
-- Enable customers to create accounts, securely log in, and manage their account information.
-- Provide an online ticket reservation and booking process.
-- Maintain accurate records of bookings, ticket quantities, and payment transactions.
-- Automatically update ticket availability after successful booking transactions.
-- Provide booking confirmations and event-related notifications to customers.
-- Allow administrators to create, publish, update, and manage entertainment events.
-- Provide administrators with access to booking information, payment records, and ticket sales reports.
-- Improve the overall organization, accessibility, and efficiency of entertainment event management.
-
-## Intended Users
-
-AV Eventix is designed to accommodate three primary user roles:
-
-### 1. Customers / Event Attendees
-
-Customers are individuals who use the system to discover entertainment events and purchase tickets.
-
-Their responsibilities and available functions include:
-
-- Registering a customer account.
-- Logging into the system.
-- Browsing published entertainment events.
-- Viewing event descriptions, schedules, venues, and ticket prices.
-- Checking available ticket quantities.
-- Selecting ticket types and quantities.
-- Creating ticket bookings.
-- Submitting payment records.
-- Viewing booking details and booking statuses.
-- Accessing payment information and transaction references.
-- Receiving booking confirmations and event-related notifications.
-- Updating permitted account profile information.
-
-### 2. Event Organizers / Administrators
-
-Event organizers and administrators are responsible for managing the information and activities within the system.
-
-Their functions include:
-
-- Creating and publishing entertainment events.
-- Updating and maintaining event information.
-- Managing event schedules and venues.
-- Managing ticket categories, prices, quantities, and availability.
-- Monitoring customer bookings and reservations.
-- Reviewing payment records and transaction statuses.
-- Monitoring ticket sales and event information.
-- Accessing administrative reports.
-- Maintaining accurate and updated event records.
-
-### 3. System Administrator
-
-The system administrator is responsible for managing user accounts, maintaining system information, monitoring system activities, and ensuring that access permissions are properly assigned.
-
-Administrative responsibilities include:
-
-- Managing customer and administrator accounts.
-- Monitoring system activities.
-- Maintaining account statuses.
-- Managing access permissions and user roles.
-- Ensuring that protected system resources are accessible only to authorized users.
-
----
-
-## Major System Features
-
-AV Eventix is designed around the following major functionalities:
-
-### 1. User Registration and Authentication
-Provides account registration and login functionalities for customers and administrators. The authentication process verifies user credentials before granting access to protected system resources.
-
-### 2. Event Management
-Allows authorized administrators to create, publish, update, and manage entertainment event information, including event names, descriptions, dates, times, venues, and event statuses.
-
-### 3. Event Browsing
-Allows customers to explore published entertainment events and view relevant information such as event descriptions, schedules, locations, and ticket prices.
-
-### 4. Venue Management
-Provides functionality for creating and maintaining venue information associated with entertainment events.
-
-### 5. Ticket Management
-Allows administrators to manage ticket types, prices, quantities, and availability. Customers can view the available ticket options for their selected events.
-
-### 6. Online Ticket Booking and Reservation
-Allows customers to select an event, choose their preferred ticket type and quantity, and submit a booking request through the system.
-
-### 7. Booking Management
-Records customer reservations and maintains booking information, including booking dates, ticket quantities, total amounts, and booking statuses.
-
-### 8. Payment Management
-Maintains payment records associated with customer bookings. Payment information includes payment dates, payment methods, amounts paid, payment statuses, and transaction references.
-
-### 9. Booking Confirmation and Email Notifications
-Provides customers with confirmation messages following successful ticket transactions and supports event-related email notifications.
-
-### 10. Sales and Event Reports
-Allows administrators to monitor ticket sales, review booking information, and access event-related records for management and monitoring purposes.
-
----
-
-## System Architecture
-
-AV Eventix follows a client-server architecture consisting of users, a client application, an application/web server, and supporting services.
-
-The system architecture is organized into the following components:
-
-| Component | Description |
+| Component | Technology |
 |---|---|
-| Users | Customers, event organizers, and system administrators who interact with the system. |
-| Client Application | Web browser or mobile application used to access the system. |
-| Application / Web Server | Processes client requests, executes business logic, manages event and ticket operations, and coordinates booking and payment processes. |
-| Database Server | Stores user accounts, event details, venues, tickets, bookings, payments, and transaction records. |
-| Authentication Service | Handles login credentials, user verification, and authentication token validation. |
-| Email Notification Service | Supports sending booking confirmations and event-related notifications. |
+| Backend Framework | NestJS 11 |
+| ORM | TypeORM 0.3 |
+| Database | MySQL / MariaDB (XAMPP) |
+| Authentication | JWT (passport-jwt), bcrypt password hashing |
+| Validation | class-validator / class-transformer |
+| API Testing | Postman (`postman_collection.json`) |
 
-### System Communication Flow
+## Setup (XAMPP)
 
-1. Users access AV Eventix through a web browser or mobile application.
-2. The client application sends requests to the application/web server through HTTPS.
-3. The application server processes requests and communicates with the database server to retrieve or update information.
-4. The authentication service verifies user credentials and validates access permissions when necessary.
-5. The application server executes the appropriate business logic for event management, ticket management, bookings, and payment processing.
-6. The email notification service sends booking confirmations and relevant notifications.
-7. The application server returns the processed information to the client application.
-8. Users receive the requested information or transaction results through the interface.
+1. Open the **XAMPP Control Panel** and start **MySQL**. Apache is not needed.
+2. Install Node.js 18 or newer.
+3. In the project folder, install the dependencies:
+   ```bash
+   npm install
+   ```
+4. Check `.env`. The defaults match a fresh XAMPP install (user `root`, empty password, port 3306):
+   ```
+   DB_HOST=localhost
+   DB_PORT=3306
+   DB_USERNAME=root
+   DB_PASSWORD=
+   DB_NAME=event_ticketing_db
+   ```
+   If you set a MySQL root password in XAMPP, put it in `DB_PASSWORD`.
+5. Seed the database:
+   ```bash
+   npm run seed
+   ```
+   This creates the `event_ticketing_db` database if it does not exist, drops and recreates every table, adds the CHECK constraints, and inserts sample data. You do not need to create the database in phpMyAdmin first.
+6. Start the API:
+   ```bash
+   npm run start:dev
+   ```
+   The API runs at `http://localhost:3000/api/v1`.
 
----
+Run `npm run seed` again any time you want to reset the data to the starting state.
 
-## Ticket Booking and Information Flow
+## Seeded Accounts
 
-The ticket booking process follows a structured information flow to maintain accurate booking records and ticket availability.
+| Role | Email | Password |
+|---|---|---|
+| Admin | admin@eventhub.com | Admin@123 |
+| Customer | alex@example.com | Customer@123 |
+| Customer | maria@example.com | Customer@123 |
+| Customer | juan@example.com | Customer@123 |
+| Customer (Disabled) | carlo@example.com | Customer@123 |
 
-**Booking Process:**
+The seed also creates 4 venues, 8 events (Published, Draft, Completed and Cancelled), 14 ticket types, and 7 bookings with payments and issued tickets in different states.
 
-1. The customer opens the AV Eventix web or mobile application.
-2. The customer browses available entertainment events.
-3. The customer selects an event to view its details, schedule, venue, ticket types, and prices.
-4. The client application sends the customer's request to the application/web server.
-5. The application server retrieves the corresponding event and ticket information from the database server.
-6. The system displays the available ticket options to the customer.
-7. If the customer decides to purchase tickets, the system verifies the customer's account through the authentication service.
-8. The application server processes the booking request and checks ticket availability in the database.
-9. If tickets are available, the system records the booking and associated transaction information.
-10. The database updates the remaining ticket availability.
-11. The email notification service sends a booking confirmation to the customer.
-12. The application server returns the transaction result to the client application.
-13. The customer can view the confirmation and booking details.
+## Testing with Postman
 
-**Simplified Information Flow:**
+1. Run `npm run seed`, then start the API.
+2. In Postman, choose **Import** and select `postman_collection.json`.
+3. Run the requests in order, or use **Run collection**. The login requests save `adminToken` and `customerToken` automatically. Later requests save the IDs they create (event, ticket, booking, payment, ticket code).
 
-`Customer → Client Application → Application/Web Server → Database Server`
+The collection has 60 requests covering every endpoint, including the error cases (400, 401, 403, 404, 409). Reseed before you run it a second time, because some requests create records with unique values.
 
-Supporting services:
+## Database Design
 
-- Authentication Service – verifies user credentials and access permissions.
-- Email Notification Service – sends booking confirmations and event-related notifications.
+| Table | Purpose | Relationships |
+|---|---|---|
+| `users` | Customer and administrator accounts | 1:N events (admin creator), 1:N bookings |
+| `venues` | Places where events are held | 1:N events |
+| `events` | Entertainment events | N:1 venues, N:1 users, 1:N tickets |
+| `tickets` | Ticket types per event (price, available quantity) | N:1 events, 1:N bookings |
+| `bookings` | A customer's reservation of tickets | N:1 users, N:1 tickets, 1:N payments, 1:N issued_tickets |
+| `payments` | Payment records for bookings | N:1 bookings |
+| `issued_tickets` | Individual tickets with a unique `ticketCode` for check-in | N:1 bookings |
 
----
+Notes on the design:
+- **Normalization:** `TicketPrice` and `AvailableTickets` from the Lab 04 Event table were moved to the `tickets` table. One event can then have several ticket types (General Admission, VIP, Premium) without repeating event data. This follows the Lab 05 `/tickets` resource.
+- **Issued tickets:** The Lab 04 Ticket entity (`TicketCode`, `TicketStatus`) is the `issued_tickets` table. One row is generated for each seat when a payment is verified as Paid.
+- **Constraints:** Primary keys are AUTO_INCREMENT. Foreign keys use RESTRICT or CASCADE as appropriate. Email, venue name, ticket code and transaction reference are UNIQUE. Status columns are ENUM. The CHECK constraints from the Lab 04 data dictionary (price ≥ 0, quantity > 0, amount ≥ 0, capacity > 0) are added by the seed script, because TypeORM does not generate CHECK constraints for MySQL.
 
-## Database Structure
+```mermaid
+erDiagram
+    users ||--o{ events : manages
+    users ||--o{ bookings : makes
+    venues ||--o{ events : hosts
+    events ||--o{ tickets : offers
+    tickets ||--o{ bookings : "booked as"
+    bookings ||--o{ payments : "paid by"
+    bookings ||--o{ issued_tickets : contains
+```
 
-The database design of AV Eventix is organized around the following primary entities:
+## REST API Endpoints (39)
 
-### 1. User
+Base URL: `http://localhost:3000/api/v1`
+Access: **Public** = no token · **Auth** = any logged-in user · **Owner** = owner of the record or Admin · **Customer** / **Admin** = that role only
 
-Stores customer and administrator account information.
+### Auth
+| # | Method | Endpoint | Description | Access |
+|---|---|---|---|---|
+| 1 | POST | `/auth/register` | Register a customer account | Public |
+| 2 | POST | `/auth/login` | Log in and receive a JWT (rate limited: 10/min) | Public |
+| 3 | GET | `/auth/me` | Get the logged-in user's details | Auth |
+| 4 | POST | `/auth/logout` | Revoke the current token | Auth |
 
-| Attribute | Description |
+### Customers
+| # | Method | Endpoint | Description | Access |
+|---|---|---|---|---|
+| 5 | POST | `/customers` | Register a customer account | Public |
+| 6 | GET | `/customers?role=&accountStatus=&search=&page=&limit=` | List accounts | Admin |
+| 7 | GET | `/customers/{id}` | Get one account | Owner |
+| 8 | PATCH | `/customers/{id}` | Update profile; only Admin can change `role` / `accountStatus` | Owner |
+| 9 | DELETE | `/customers/{id}` | Delete an account with no bookings or events | Admin |
+
+### Venues
+| # | Method | Endpoint | Description | Access |
+|---|---|---|---|---|
+| 10 | GET | `/venues?search=&page=&limit=` | List venues | Public |
+| 11 | GET | `/venues/{id}` | Get one venue | Public |
+| 12 | POST | `/venues` | Create a venue | Admin |
+| 13 | PATCH | `/venues/{id}` | Update a venue | Admin |
+| 14 | DELETE | `/venues/{id}` | Delete a venue with no events | Admin |
+
+### Events
+| # | Method | Endpoint | Description | Access |
+|---|---|---|---|---|
+| 15 | GET | `/events?category=&status=&venueId=&search=&page=&limit=` | List or filter events (Drafts are hidden unless `status=Draft`) | Public |
+| 16 | GET | `/events/{id}` | Get event details with venue and tickets | Public |
+| 17 | GET | `/events/{id}/tickets` | List the event's ticket types | Public |
+| 18 | POST | `/events` | Create an event | Admin |
+| 19 | PUT | `/events/{id}` | Replace all event fields | Admin |
+| 20 | PATCH | `/events/{id}` | Partially update an event | Admin |
+| 21 | DELETE | `/events/{id}` | Delete an event with no bookings | Admin |
+
+### Tickets
+| # | Method | Endpoint | Description | Access |
+|---|---|---|---|---|
+| 22 | GET | `/tickets?eventId=&page=&limit=` | List ticket types | Public |
+| 23 | GET | `/tickets/{id}` | Get one ticket type | Public |
+| 24 | POST | `/tickets` | Create a ticket type for an event | Admin |
+| 25 | PATCH | `/tickets/{id}` | Update type, price, or quantity | Admin |
+| 26 | DELETE | `/tickets/{id}` | Delete a ticket type with no bookings | Admin |
+
+### Bookings
+| # | Method | Endpoint | Description | Access |
+|---|---|---|---|---|
+| 27 | POST | `/bookings` | Book tickets (deducts available quantity) | Customer |
+| 28 | GET | `/bookings?status=&eventId=&customerId=&page=&limit=` | Customers see only their own bookings; Admin sees all | Auth |
+| 29 | GET | `/bookings/{id}` | Booking with ticket, event, payments, and issued tickets | Owner |
+| 30 | GET | `/bookings/{id}/issued-tickets` | Ticket codes for a booking | Owner |
+| 31 | PATCH | `/bookings/{id}` | Customers can cancel or change quantity (while Pending); Admin can also confirm or complete | Owner |
+| 32 | DELETE | `/bookings/{id}` | Delete a booking (restores stock) | Admin |
+
+### Payments
+| # | Method | Endpoint | Description | Access |
+|---|---|---|---|---|
+| 33 | POST | `/payments` | Submit a payment for your Pending booking | Customer |
+| 34 | GET | `/payments?status=&bookingId=&page=&limit=` | Customers see only their own payments; Admin sees all | Auth |
+| 35 | GET | `/payments/{id}` | Get one payment | Owner |
+| 36 | PATCH | `/payments/{id}` | Verify a payment: `Paid` (confirms booking, issues tickets), `Failed`, or `Refunded` (cancels booking) | Admin |
+| 37 | DELETE | `/payments/{id}` | Delete a non-Paid payment | Admin |
+
+### Issued Tickets
+| # | Method | Endpoint | Description | Access |
+|---|---|---|---|---|
+| 38 | GET | `/issued-tickets/{code}` | Verify a ticket code at the entrance | Admin |
+| 39 | PATCH | `/issued-tickets/{code}` | Mark a ticket as `Used` (check-in) or `Cancelled` | Admin |
+
+### Business Rules
+- A booking can only be made for a **Published** event and only when enough tickets remain (otherwise 409). Stock is locked in a database transaction, so two customers cannot buy the last ticket at the same time.
+- `totalAmount` is calculated on the server as `price × quantity`. The client never sends it.
+- A payment `amount` must equal the booking total (400). A booking can have only one Pending or Paid payment (409).
+- Booking status flow: `Pending → Confirmed → Completed`, and `Pending/Confirmed → Cancelled`. Cancelling restores stock, cancels issued tickets, and refunds a Paid payment.
+- Payment status flow: `Pending → Paid | Failed`, `Paid → Refunded`.
+
+## Status Codes and Error Format
+
+| Code | When |
 |---|---|
-| UserID | Unique identifier for each user. |
-| FirstName | User's first name. |
-| LastName | User's last name. |
-| Email | User's email address. |
-| Password | User's securely stored password information. |
-| PhoneNumber | User's contact number. |
-| UserRole | Identifies the user's assigned role. |
+| 200 OK | Successful GET / PUT / PATCH / logout |
+| 201 Created | Successful POST that creates a record |
+| 204 No Content | Successful DELETE |
+| 400 Bad Request | Validation failed, invalid ID, or wrong payment amount |
+| 401 Unauthorized | Missing, invalid, expired, or revoked token; wrong login credentials |
+| 403 Forbidden | Logged in but wrong role, not the owner, or account disabled |
+| 404 Not Found | Record does not exist |
+| 409 Conflict | Duplicate value, not enough tickets, invalid status change, or record still in use |
+| 429 Too Many Requests | Login rate limit exceeded |
 
-### 2. Event
+Every error uses the format from Lab 05:
+```json
+{
+  "success": false,
+  "statusCode": 404,
+  "message": "No event exists with ID 999",
+  "errors": ["No event exists with ID 999"],
+  "timestamp": "2026-11-27T13:33:03.696Z"
+}
+```
 
-Stores information about entertainment events.
+## Security Measures (from Lab 06)
 
-| Attribute | Description |
+| Measure | Implementation |
 |---|---|
-| EventID | Unique identifier for each event. |
-| UserID | Identifies the administrator responsible for the event. |
-| EventName | Name of the entertainment event. |
-| EventDescription | Description and other relevant event information. |
-| EventDate | Scheduled date of the event. |
-| EventTime | Scheduled time of the event. |
-| Venue | Location where the event will take place. |
-| TicketPrice | Price of the event ticket. |
-| AvailableTickets | Number of remaining available tickets. |
-| EventStatus | Current status of the event. |
+| Password hashing | bcrypt with salt (10 rounds). `passwordHash` is never returned in responses. |
+| JWT authentication | `POST /auth/login` returns a signed token (`sub`, `email`, `role`, `iat`, `exp`). Protected routes require `Authorization: Bearer <token>`. |
+| Role-based access control | The `@Roles()` decorator and `RolesGuard` limit routes to Admin or Customer. |
+| Ownership checks | Customers can only read or change their own profile, bookings, and payments (prevents IDOR). |
+| Input validation | A global `ValidationPipe` with whitelist rejects unknown fields and checks emails, dates, prices, quantities, and enums. |
+| SQL injection protection | All queries go through TypeORM parameterized queries. |
+| Rate limiting | Login is limited to 10 requests per minute per IP. Other routes are limited to 100 per minute. |
+| Logout / token revocation | Logged-out tokens are added to a denylist until they expire. |
+| Disabled accounts | Disabled accounts cannot log in, and their existing tokens are rejected. |
 
-### 3. Booking
+## Project Structure
 
-Stores customer ticket reservations and booking transactions.
+```
+src/
+  auth/             login, register, me, logout, JWT strategy
+  users/            User entity + /customers endpoints
+  venues/           Venue entity + endpoints
+  events/           Event entity + endpoints
+  tickets/          Ticket type entity + endpoints
+  bookings/         Booking entity + endpoints, booking lifecycle rules
+  payments/         Payment entity + endpoints
+  issued-tickets/   IssuedTicket entity + check-in endpoints
+  common/           enums, guards, decorators, error filter, pagination
+  config/           database configuration, auto-create database
+  database/seed.ts  npm run seed
+```
 
-| Attribute | Description |
+## Scripts
+
+| Command | Description |
 |---|---|
-| BookingID | Unique identifier for each booking. |
-| UserID | Identifies the customer who made the booking. |
-| EventID | Identifies the event being booked. |
-| BookingDate | Date and time when the booking was created. |
-| Quantity | Number of tickets requested. |
-| TotalAmount | Total cost of the booked tickets. |
-| BookingStatus | Current booking status. |
+| `npm run seed` | Create the database if needed, reset all tables, and insert sample data |
+| `npm run start:dev` | Start the API in watch mode |
+| `npm run build` | Compile to `dist/` |
+| `npm run start:prod` | Run the compiled build |
 
-### 4. Ticket
+## Troubleshooting
 
-Stores individual ticket information associated with bookings.
-
-| Attribute | Description |
-|---|---|
-| TicketID | Unique identifier for each ticket. |
-| BookingID | Identifies the associated booking. |
-| TicketCode | Unique code used for ticket identification and verification. |
-| TicketType | Category or type of ticket. |
-| TicketStatus | Current ticket status. |
-
-### 5. Payment
-
-Stores payment information and transaction records associated with customer bookings.
-
-| Attribute | Description |
-|---|---|
-| PaymentID | Unique identifier for each payment. |
-| BookingID | Identifies the associated booking. |
-| PaymentDate | Date and time of payment. |
-| PaymentMethod | Method used for the payment. |
-| AmountPaid | Amount paid by the customer. |
-| PaymentStatus | Current payment status. |
-| TransactionReference | Unique reference associated with the transaction. |
-
-**Database Relationships:**
-
-- A user can create multiple entertainment events.
-- A user can make multiple bookings.
-- An event can have multiple bookings.
-- A booking can contain multiple tickets.
-- A booking can have an associated payment record.
-- Each event is associated with the administrator responsible for managing it.
-
-The database uses primary keys and foreign keys to establish relationships and maintain data consistency between related records.
-
----
-
-## API Design and Resources
-
-AV Eventix uses a RESTful API design to organize communication between the client application and the application server.
-
-The API provides resources for managing events, venues, tickets, bookings, payments, customers, and authentication.
-
-### Main API Resources
-
-| API Endpoint | Description |
-|---|---|
-| `/api/v1/events` | Retrieve, create, and manage entertainment events. |
-| `/api/v1/venues` | Create and manage event venue information. |
-| `/api/v1/tickets` | Manage ticket types, prices, quantities, and availability. |
-| `/api/v1/bookings` | Create, retrieve, and manage customer bookings. |
-| `/api/v1/payments` | Submit and retrieve payment records. |
-| `/api/v1/customers` | Register customers and manage permitted customer profile information. |
-| `/api/v1/auth/login` | Authenticate users and generate access tokens. |
-| `/api/v1/auth/register` | Register new customer accounts. |
-| `/api/v1/auth/me` | Retrieve the authenticated user's account information. |
-| `/api/v1/auth/logout` | Log out the current authenticated user. |
-
-### API Operations
-
-The API follows standard HTTP methods:
-
-- **GET** – Retrieves event, ticket, booking, payment, and customer information.
-- **POST** – Creates new records, including events, bookings, payments, and customer accounts.
-- **PATCH** – Updates permitted information, such as event details, ticket information, bookings, and customer profiles.
-- **DELETE** – Reserved for resource deletion where supported by the system's implementation.
-
-The API design also supports resource identification through path parameters and filtering through query parameters.
-
----
-
-## Authentication and Security Design
-
-AV Eventix incorporates authentication and security mechanisms to protect user accounts, booking information, payment records, and administrative resources.
-
-The security design includes the following measures:
-
-### 1. Password Hashing
-Passwords are stored using secure password-hashing techniques rather than plain-text storage.
-
-### 2. JSON Web Token (JWT) Authentication
-The system uses JWT-based authentication to verify authenticated users and authorize access to protected API endpoints.
-
-### 3. Role-Based Access Control (RBAC)
-Access permissions are assigned according to user roles. Customers and administrators have different levels of access to system resources.
-
-### 4. HTTPS Communication
-HTTPS is used to protect information transmitted between the client application and the application server.
-
-### 5. Input Validation
-Submitted information is validated to ensure that required fields, formats, quantities, dates, and other values meet the system's requirements.
-
-### 6. Ownership Verification
-The system checks whether a customer is authorized to access or modify specific booking and payment records.
-
-### 7. Rate Limiting
-Login attempts and sensitive requests are subject to rate-limiting measures to help prevent brute-force attacks and excessive requests.
-
-### 8. Data Privacy and Access Restrictions
-Protected information is accessible only to authorized users based on their assigned permissions.
-
----
-
-## Expected Benefits
-
-The development of AV Eventix aims to provide the following benefits:
-
-**For Customers**
-- Convenient access to entertainment event information.
-- Easier event discovery and ticket selection.
-- Organized online booking and reservation processes.
-- Accessible booking and payment records.
-- Booking confirmation and event-related notifications.
-
-**For Event Organizers and Administrators**
-- Centralized event and venue management.
-- More organized ticket availability monitoring.
-- Easier tracking of customer bookings.
-- Organized payment and transaction records.
-- Improved monitoring of event information and ticket sales.
-
-**For System Management**
-- Structured database organization.
-- Controlled user access and permissions.
-- More efficient handling of event-related information.
-- Improved consistency of booking and transaction records.
-
----
-
-## Technology and Development Components
-
-The system's documented architecture includes the following technical components:
-
-| Component | Purpose |
-|---|---|
-| Client Application | Provides the user interface through a web browser or mobile application. |
-| RESTful API | Handles communication between the client application and server. |
-| Application Server | Processes requests and executes system business logic. |
-| Database Server | Stores and manages system information and transactions. |
-| JWT | Supports authenticated access to protected resources. |
-| HTTPS | Protects data transmitted between the client and server. |
-| Email Notification Service | Supports booking confirmations and event notifications. |
-
-*Note: Specific programming languages, frameworks, database platforms, and third-party service providers are not identified in the referenced system documentation.*
-
----
-
-## Project Information
-
-| Information | Details |
-|---|---|
-| Project Name | AV Eventix |
-| Full Title | AV Eventix: An Entertainment Event Booking and Online Ticket Management Information System |
-| Project Type | Web-Based Information System |
-| System Category | Entertainment Event Booking and Ticket Management |
-| Primary Users | Customers, Event Organizers, and System Administrators |
-| Architecture | Client-Server Architecture |
-| API Design | RESTful API |
-| Authentication | JSON Web Token (JWT) |
-| Access Control | Role-Based Access Control (RBAC) |
-| Database Design | Relational Database Structure |
-
-## Project Scope
-
-AV Eventix focuses on entertainment event management, event browsing, ticket availability, online booking, payment record management, customer account management, and administrative monitoring.
-
-The system is intended to provide a centralized environment where customers can access event information and manage their ticket bookings while administrators maintain event listings, monitor ticket availability, and organize booking and payment records.
-
-Its documented design includes authentication, API communication, database management, and email notification services to support the overall booking workflow.
-
-## Future Enhancements
-
-Potential enhancements that may be considered in future development include:
-
-- QR-code-based electronic ticket generation and verification.
-- Interactive seat selection and reservation.
-- Integration with third-party online payment gateways.
-- Real-time ticket availability updates.
-- Advanced event analytics and sales dashboards.
-- Automated reminders for upcoming events.
-- Downloadable electronic tickets.
-- Mobile application support.
-
-These are proposed enhancements and are not necessarily part of the current system implementation.
-
----
-
-## License
-
-This project is developed for academic purposes. Licensing and redistribution terms may be specified by the project owner.
-
----
-
-**AV Eventix – Making Entertainment Event Booking and Ticket Management More Convenient, Organized, and Efficient.**
+- **`ECONNREFUSED 127.0.0.1:3306`**: MySQL is not running. Start it in the XAMPP Control Panel.
+- **`Access denied for user 'root'`**: Set `DB_PASSWORD` in `.env` to your XAMPP MySQL password.
+- **Port 3306 is already in use**: Another MySQL server is running. Stop it, or change `DB_PORT` to match XAMPP's port.
+- **`429 Too Many Requests` on login**: Wait one minute, or restart the API.
